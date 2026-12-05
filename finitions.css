@@ -142,3 +142,61 @@ body a:focus-visible,body button:focus-visible,body summary:focus-visible,body i
 /* ---------- Bandeau de la version d'essai ---------- */
 .essai-band{background:repeating-linear-gradient(135deg,#FFE3C2 0 16px,#FFF1DF 16px 32px);color:#7A3A00;font-weight:600;text-align:center;padding:10px 16px;font-size:.95rem}
 .essai-band a{color:#12213F}
+
+/* =====================================================================
+   v2.2 – contre-audit (5 décembre 2026)
+   ===================================================================== */
+/* Boutons à texte blanc : orange foncé pour un contraste AA (5,1 pour 1) */
+body .btn:not(.ghost):not(.out),body .menu .btn,body button.go,body .lkf .go{background:var(--orange-texte);border-color:var(--orange-texte);color:#fff}
+body .btn:not(.ghost):not(.out):hover,body .menu .btn:hover{background:var(--navy)}
+body .menu a.btn.on{color:#fff}
+
+/* Titres et paragraphes : coupures de ligne équilibrées, pas de mot seul en fin de paragraphe */
+body h1,body h2,body h3{text-wrap:balance}
+body p,body li{text-wrap:pretty}
+body .lead,body .card p,body .access-box p{max-width:70ch}
+
+/* Accueil : 6 domaines, implantation */
+body .hero-panel{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3)}
+body .hero-panel a{padding:var(--sp-3) var(--sp-4)}
+body .hero-lieu{display:flex;gap:var(--sp-2);align-items:flex-start;font-size:var(--fs-petit);color:#d6deec;margin-top:calc(-1 * var(--sp-2))}
+body .hero-lieu .ic{color:var(--orange-2);margin-top:3px}
+@media (max-width:900px){body .hero-panel{grid-template-columns:minmax(0,1fr)}}
+
+/* Contact : deux colonnes */
+body .contact-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--sp-6);align-items:start}
+body .contact-infos h2,body .contact-form h2{font-size:1.5rem;margin-bottom:var(--sp-4)}
+body .contact-infos .centre-photo{width:100%;height:auto;margin-top:var(--sp-4);display:block}
+body .acces-pratique{margin-top:var(--sp-4);padding:var(--sp-4);background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
+body .acces-pratique h3{display:flex;align-items:center;gap:var(--sp-2);margin:0 0 var(--sp-3)}
+body .acces-pratique .note{margin:var(--sp-3) 0 0}
+@media (max-width:900px){body .contact-grid{grid-template-columns:minmax(0,1fr);gap:var(--sp-5)}}
+
+/* Catalogue : accès rapide et recherche */
+body .cat-acces{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin:var(--sp-4) 0 var(--sp-3)}
+body .cat-acces .chip{font-weight:700;border:1px solid var(--navy);color:var(--navy);background:#fff;padding:0 var(--sp-3)}
+body .cat-acces .chip.active{background:var(--navy);color:#fff}
+body .cat-recherche{display:flex;flex-direction:column;gap:var(--sp-1);max-width:480px;margin-bottom:var(--sp-2)}
+body .cat-recherche label{font-weight:600;font-size:var(--fs-petit);color:var(--navy)}
+body .cat-compte{font-size:var(--fs-petit);color:var(--muted);margin:0 0 var(--sp-3)}
+
+/* Le bouton WhatsApp ne masque pas le bas de page sur téléphone */
+@media (max-width:760px){body footer{padding-bottom:88px}}
+/* Catalogue sur téléphone : vignettes décoratives masquées pour raccourcir la page */
+@media (max-width:760px){body .f-tile{display:none}body .formation{padding:var(--sp-3) var(--sp-3) var(--sp-4)}}
+/* Bandeaux de titre des pages : hauteur selon le contenu (avant : 420 px fixes, beaucoup de vide) */
+body .ph{height:auto;padding:var(--sp-7) 0!important}
+@media (max-width:760px){body .ph{padding:var(--sp-6) 0!important}}
+/* Accessibilité v2.2 */
+.evitement{position:absolute;left:-9999px;top:0;z-index:100;background:var(--navy);color:#fff;padding:var(--sp-2) var(--sp-3);border-radius:0 0 var(--radius-sm) 0}
+.evitement:focus{left:0}
+main:focus{outline:none}
+body .menu a.on{color:var(--orange-texte)}
+body .menu a.btn.on{color:#fff}
+body footer .foot-t{font-size:1rem;color:#fff;margin:0 0 10px;font-family:var(--font-titre)}
+body footer .foot a{display:inline-block;padding:4px 0;min-height:24px}
+body .wa-float{color:#06341c}
+body .wa-float svg{fill:currentColor}
+/* Prix et étiquettes « Titre professionnel » : fond plus clair pour un contraste AA (4,7 pour 1) */
+body .formation .prix{background:#fff4ea;color:var(--orange-texte)}
+body .formation .tag.tp{background:#fff4ea;color:var(--orange-texte)}
