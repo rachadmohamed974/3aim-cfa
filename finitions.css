@@ -1,0 +1,144 @@
+/* =====================================================================
+   3AIM CFA – système graphique commun (finitions v2.1, décembre 2026)
+   Chargé après les autres styles. Le préfixe « body » garantit qu'il
+   l'emporte sur les styles plus anciens, sans les supprimer.
+   ===================================================================== */
+:root{
+  /* Couleurs : celles de l'identité 3AIM CFA, aucune nouvelle teinte */
+  --navy:#12213F; --navy-2:#1A3A6B; --orange:#E87722; --orange-2:#F5A623;
+  --orange-texte:#B4500F;              /* orange lisible sur fond clair (contraste AA) */
+  --ink:#1b2333; --muted:#5b6578; --line:#e3e7ee; --soft:#f5f7fb;
+
+  /* Typographie : deux familles au maximum */
+  --font-texte:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-titre:"Poppins","Inter",sans-serif;
+  --fs-h1:clamp(2rem,4.4vw,3rem);
+  --fs-h2:clamp(1.6rem,3vw,2.125rem);
+  --fs-h3:1.125rem;
+  --fs-texte:1rem;
+  --fs-intro:1.0625rem;
+  --fs-petit:.875rem;
+  --fs-legende:.8125rem;
+  --lh-titre:1.2; --lh-texte:1.6;
+
+  /* Espacements : 4, 8, 16, 24, 32, 48, 64, 80 px */
+  --sp-1:4px; --sp-2:8px; --sp-3:16px; --sp-4:24px; --sp-5:32px; --sp-6:48px; --sp-7:64px; --sp-8:80px;
+
+  /* Formes */
+  --radius:12px; --radius-sm:8px; --radius-pill:999px;
+  --btn-h:44px;
+  --shadow:0 1px 2px rgba(18,33,63,.06),0 4px 12px rgba(18,33,63,.05);
+}
+
+/* ---------- Typographie ---------- */
+body{font-family:var(--font-texte);font-size:var(--fs-texte);line-height:var(--lh-texte)}
+body h1,body h2,body h3,body h4{font-family:var(--font-titre);line-height:var(--lh-titre);letter-spacing:0}
+body .hero h1{font-size:var(--fs-h1)}
+body h2{font-size:var(--fs-h2);margin:0 0 var(--sp-3)}
+body h3,body .card h3,body .formation h3,body .access-box h3,body .cal-i h3{font-size:var(--fs-h3)}
+body h4{font-size:1rem}
+body p{margin:0 0 var(--sp-3)}
+body .lead,body .hero p,body .ph p,body .ph .lead{font-size:var(--fs-intro)}
+body .card p,body .access-box p,body .acces-in,body .fold>p,body .lk-l,body .formation .meta,body .cal-w,body .kpi p,body table.ind,body .contact-list{font-size:var(--fs-petit)}
+body .note,body .hint-s,body .cal-maj,body .lk-maj,body .legal,body .eyebrow,body .formation .tag,body .kpi .lab{font-size:var(--fs-legende)}
+body .eyebrow{letter-spacing:.08em;margin-bottom:var(--sp-2)}
+body .formation .prix{font-size:var(--fs-petit)}
+
+/* ---------- Espacements ---------- */
+body section{padding:var(--sp-8) 0}
+body section.pg{padding:0 0 var(--sp-8)}
+body section.pg-hero{padding:0}
+body section.pg-c{padding-top:var(--sp-6)}
+body .ph{margin-bottom:var(--sp-6)}
+body section.pg-hero .ph{margin-bottom:0}
+body .grid{gap:var(--sp-4)}
+body .grid>*{min-width:0}                 /* évite qu'un tableau élargisse la page sur téléphone */
+body .card,body .access-box,body .kpi,body .cert,body form,body #rec-form{padding:var(--sp-4)}
+body .access-box{margin-top:var(--sp-5)}
+body .icon{margin-bottom:var(--sp-3)}
+@media (max-width:760px){
+  body section{padding:var(--sp-6) 0}
+  body section.pg{padding:0 0 var(--sp-6)}
+  body .ph{margin-bottom:var(--sp-5)}
+}
+
+/* ---------- Boutons : même hauteur, même arrondi ---------- */
+body .btn{min-height:var(--btn-h);display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);
+  padding:0 var(--sp-4);border-radius:var(--radius-sm);font-size:1rem;line-height:1.2;box-shadow:none;transform:none}
+body .btn:hover{transform:none}
+body .btn.ghost,body .cta-band .btn.ghost{border:1px solid rgba(255,255,255,.6)}
+body .btn.out,body .cal-a .btn.ghost{border:1px solid var(--line)!important}
+body .menu .btn{min-height:40px;padding:0 var(--sp-3)}
+body .chip,body .cal-f button{min-height:36px;border-radius:var(--radius-pill)}
+body .dl{border-radius:var(--radius-sm);min-height:36px}
+body input,body select,body textarea{border-radius:var(--radius-sm);min-height:var(--btn-h)}
+body textarea{min-height:110px}
+
+/* ---------- Bordures, arrondis, ombres : une seule valeur ---------- */
+body .card,body .access-box,body .kpi,body .cert,body .tbl-wrap,body form,body #rec-form,body .qbanner,body .cal-c,body .map,
+body section.pg .kpi,body section.pg .tbl-wrap,body section.pg .tp-note,body section.pg .card,body section.pg #res-live>div,
+body section.pg .cal-list>*,body section.pg-c .grid>div,body section.pg form,body section.pg2 .card,body section.pg .access-box{
+  border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line)}
+body .access-box{border-left:4px solid var(--orange)}
+body .kpi{border-top:4px solid var(--orange)}
+body .kpi.navy{border-top-color:var(--navy)}
+body .hero-panel a,body .stat,body .ph .band .stat{border-radius:var(--radius)}
+body .hero-img,body .centre-photo{border-radius:var(--radius);box-shadow:var(--shadow)}
+body .porte:hover,body .doc:hover,body .qbanner:hover{transform:none;box-shadow:0 2px 4px rgba(18,33,63,.08),0 8px 20px rgba(18,33,63,.08)}
+
+/* ---------- Moins de dégradés décoratifs ---------- */
+body .hero,body .ph{background:var(--navy)}
+body .hero::after,body .ph::after,body .ph::before,body .f-tile::after{display:none}
+body section.pg,body section.pg2,body #contact.soft{background:var(--soft)}
+body footer{background:#0c1830}
+
+/* ---------- Vignettes du catalogue ---------- */
+body .f-tile{height:104px;border-radius:0}
+body .f-tile b{font-size:1.75rem}
+body .f-tile.f-conduite b{font-size:1.375rem}
+
+/* ---------- Icônes (un seul jeu, au trait) ---------- */
+.ic{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex-shrink:0}
+body .icon{width:44px;height:44px;border-radius:var(--radius-sm);background:#fff1e6;color:var(--orange-texte);display:grid;place-items:center}
+body .icon .ic{width:22px;height:22px;vertical-align:0}
+body .contact-list li{align-items:center}
+body .contact-list li span:first-child{display:grid;place-items:center;width:36px;height:36px;border-radius:var(--radius-sm);background:#fff1e6;color:var(--orange-texte);font-size:1rem}
+body .trust a{display:inline-flex;align-items:center;gap:var(--sp-2)}
+body .trust .ic{color:var(--orange-texte)}
+body .formation .next .ic{margin-right:2px}
+
+/* ---------- Lisibilité (contrastes) ---------- */
+body .formation a.ask,body .porte .go,body .doc .go{color:var(--orange-texte)}
+body .eyebrow{color:var(--orange-texte)}
+body .hero .eyebrow,body .ph .eyebrow,body .band .eyebrow{color:var(--orange-2)}
+body a:focus-visible,body button:focus-visible,body summary:focus-visible,body input:focus-visible,body select:focus-visible,body textarea:focus-visible{
+  outline:3px solid var(--orange);outline-offset:2px}
+
+/* ---------- Menu : passe en menu déroulant dès 1100 px (avant : débordait entre 761 et 1100 px) ---------- */
+@media (max-width:1100px){
+  body .menu{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;
+    padding:var(--sp-3) var(--sp-4);border-bottom:1px solid var(--line);gap:var(--sp-2);box-shadow:var(--shadow)}
+  body .menu.open{display:flex}
+  body .menu a{padding:var(--sp-2) 0}
+  body .menu .btn{align-self:flex-start}
+  body .burger{display:block;margin-left:auto}
+  body .tel-top{display:inline-flex!important;align-items:center;gap:var(--sp-2)}
+}
+
+/* ---------- Fil d'Ariane et flèches de navigation ---------- */
+.fil{background:#fff;border-bottom:1px solid var(--line)}
+.fil[hidden]{display:none}
+.fil-in{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-4);padding-top:var(--sp-2);padding-bottom:var(--sp-2)}
+.fil-nav{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.fil-b{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:var(--radius-sm);
+  background:#fff;color:var(--navy);font:inherit;font-size:var(--fs-petit);font-weight:600;text-decoration:none;cursor:pointer}
+.fil-b:hover{border-color:var(--navy)}
+.fil-ch{display:flex;flex-wrap:wrap;align-items:center;list-style:none;margin:0;padding:0;font-size:var(--fs-petit);color:var(--muted)}
+.fil-ch li+li::before{content:"›";margin:0 var(--sp-2);color:var(--muted)}
+.fil-ch a{color:var(--navy-2)}
+.fil-ch b{color:var(--navy)}
+@media print{.fil,.wa-float,.essai-band{display:none!important}}
+
+/* ---------- Bandeau de la version d'essai ---------- */
+.essai-band{background:repeating-linear-gradient(135deg,#FFE3C2 0 16px,#FFF1DF 16px 32px);color:#7A3A00;font-weight:600;text-align:center;padding:10px 16px;font-size:.95rem}
+.essai-band a{color:#12213F}
