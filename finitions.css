@@ -200,3 +200,12 @@ body .wa-float svg{fill:currentColor}
 /* Prix et étiquettes « Titre professionnel » : fond plus clair pour un contraste AA (4,7 pour 1) */
 body .formation .prix{background:#fff4ea;color:var(--orange-texte)}
 body .formation .tag.tp{background:#fff4ea;color:var(--orange-texte)}
+/* Tailles minimales réellement appliquées (contrôle à l'écran v2.2) */
+body main h3{font-size:var(--fs-h3)}
+body .contact-infos h2,body .contact-form h2{font-size:1.625rem}
+body table.ind,body table.ind th,body table.ind td,body table.ind li{font-size:var(--fs-petit)}
+body table.ind small,body table.ind small a{font-size:var(--fs-legende)}
+body main small{font-size:var(--fs-legende)}
+body main .hub .card h3,body main .card.doc h3{font-size:var(--fs-h3)}
+body main .card p,body main .hub .card p{font-size:var(--fs-petit)}
+:root{--fs-h2:clamp(1.625rem,3vw,2.125rem)}
