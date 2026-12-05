@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /index-ancien-2026-12-05.html
+Disallow: /index-v2.0-2026-12-05.html
+Disallow: /mentions-legales-v2.0-2026-12-05.html
+Disallow: /essai.html
+Disallow: /mentions-legales-essai.html
+Disallow: /cgv-essai.html
+Sitemap: https://3aim.fr/sitemap.xml
