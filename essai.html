@@ -272,7 +272,7 @@ section.pg2 .card,section.pg .access-box{background:#fff;border-radius:14px;box-
       <p><b>Prérequis :</b> signer un contrat d’apprentissage avec un employeur, privé ou public. Les prérequis propres à chaque titre sont précisés dans sa fiche programme. Nous aidons les candidats à trouver une entreprise d’accueil.</p>
       <p><b>Modalités d’accès :</b> pré-inscription via le <a href="#demande">formulaire en ligne</a>, par e-mail (stagiaire@3aim.fr) ou par téléphone (0692 09 85 92) ; entretien et test de positionnement ; signature du contrat d’apprentissage et de la convention de formation entre l’employeur et le CFA.</p>
       <p><b>Délai d’accès :</b> entrées possibles tout au long de l’année. La formation au CFA démarre à la signature du contrat, et au plus tard dans les 3 mois suivant son début.</p>
-      <p><b>Rythme et durée :</b> 1 jour par semaine au CFA et des semaines de regroupement (intégration, évaluations, examen), le reste du temps en entreprise. La formation au CFA représente au moins 25 % de la durée du contrat, adaptée au titre visé et au positionnement (de 11 à 19 mois selon le titre). Le calendrier d’alternance est remis avant la signature du contrat.</p>
+      <p><b>Rythme et durée :</b> 1 jour par semaine au CFA et 4 jours en entreprise. La formation au CFA représente au moins 25 % de la durée du contrat, adaptée au titre visé et au positionnement (de 11 à 19 mois selon le titre). Le calendrier d’alternance est remis avant la signature du contrat.</p>
       <p><b>Coût :</b> la formation est gratuite pour l’apprenti. Elle est financée par l’OPCO de l’employeur. L’apprenti est rémunéré selon son âge et son année de contrat.</p>
       <p><b>Accompagnement :</b> suivi par le CFA en lien avec le maître d’apprentissage, aide sur le logement, le transport et les aides financières, information sur la mobilité nationale et internationale. Référent handicap et mobilité : Rachad MOHAMED (0692 09 85 92).</p>
     </div>
@@ -806,8 +806,8 @@ const lkEur=v=>Number(v).toLocaleString("fr-FR",{minimumFractionDigits:Number.is
 function tpFC(L){const fc=(L||[]).find(p=>!p.ap);if(!fc)return null;const ch=Number(fc.ch)||0,th=Number(fc.th)||TP_TH;return {fc,ch,eh:Number(fc.eh)||0,th,tot:ch?Math.round(ch*th):0}}
 function tpFace(f,L){const fc=tpFC(L),ap=(L||[]).find(p=>p.ap);let h="";
   const dFC=fc?(fc.ch?lkH(fc.ch)+" h en centre"+(fc.eh?" + "+lkH(fc.eh)+" h de stage en entreprise":""):lkDur(fc.fc)):"";
-  h+=`<div class="lk-l"><b>En formation continue :</b> ${dFC?lkE(dFC)+" · ":""}4 jours par semaine en centre (lundi, mardi, jeudi, vendredi ; pas de cours le mercredi) · entrée à chaque nouvelle promotion, inscription jusqu'à 6 semaines avant le démarrage.</div>`;
-  h+=`<div class="lk-l"><b>En contrat d'apprentissage ou de professionnalisation :</b> ${ap?lkE(lkDur(ap))+" · ":""}rythme au choix : 1 semaine par mois en centre et 3 semaines en entreprise, ou 1 jour par semaine en centre et 4 jours en entreprise.</div>`;
+  h+=`<div class="lk-l"><b>En formation continue :</b> ${dFC?lkE(dFC)+" · ":""}4 jours par semaine en centre (lundi, mardi, jeudi, vendredi ; pas de cours le mercredi) · entrée à chaque nouvelle promotion, inscription jusqu'à 1 mois avant le démarrage.</div>`;
+  h+=`<div class="lk-l"><b>En contrat d'apprentissage ou de professionnalisation :</b> ${ap?lkE(lkDur(ap))+" · ":""}rythme : 1 jour par semaine en centre et 4 jours en entreprise.</div>`;
   const pr=(fc&&fc.fc)||ap;if(pr)h+=`<div class="lk-l"><b>Prérequis :</b> ${lkE(lkShort(lkPre(pr),130))}</div>`;return h}
 function tpPrix(L){const fc=tpFC(L);const a=fc&&fc.tot?`Formation continue : ${lkH(fc.ch)} h × ${lkEur(fc.th)} = ${lkEur(fc.tot)} HT`:`Formation continue : ${lkEur((fc&&fc.th)||TP_TH)} HT / heure en centre`;
   return a+"<br>Contrat d'apprentissage ou de professionnalisation : 0 € pour l'apprenti et l'entreprise (financé par l'OPCO)"}
