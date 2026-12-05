@@ -98,7 +98,7 @@ section.pg2 .card,section.pg .access-box{background:#fff;border-radius:14px;box-
 <main id="contenu" tabindex="-1">
 
 <section class="hero" data-page="accueil">
-  <div class="wrap hero-grid">
+  <div class="wrap hero-grid hero-seul">
    <div>
     <span class="eyebrow">Centre de formation et CFA · Saint-André, La Réunion</span>
     <h1>Votre centre de formation professionnelle <span>à La Réunion</span></h1>
@@ -106,14 +106,21 @@ section.pg2 .card,section.pg .access-box{background:#fff;border-radius:14px;box-
     <p class="hero-lieu"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg> Notre centre est situé au 548 rue de Cambuston, à Saint-André. Nous intervenons aussi dans vos locaux, partout à La Réunion.</p>
     <div class="ctas"><a class="btn" href="#formations">Voir les formations</a><a class="btn ghost" href="tel:+262692098592">Appeler le 0692 09 85 92</a></div>
    </div>
-   <div class="hero-panel" aria-label="Nos domaines d'intervention">
+  </div>
+</section>
+
+<section class="domaines" data-page="accueil" aria-label="Nos domaines d'intervention">
+  <div class="wrap">
+    <span class="eyebrow">Nos domaines</span>
+    <h2>Ce que nous proposons</h2>
+    <div class="hero-panel domaines-grid" aria-label="Nos domaines d'intervention">
     <a href="#formations" data-hf="securite"><b>Prévention des risques professionnels</b><span>PRAP, travail en hauteur, habilitation électrique, AIPR</span></a>
     <a href="#formations" data-hf="securite"><b>Santé et sécurité au travail</b><span>Sauveteur secouriste du travail, manipulation des extincteurs</span></a>
     <a href="#formations" data-hf="conduite"><b>Autorisations de conduite</b><span>Chariots, nacelles, engins de chantier, grue de chargement</span></a>
     <a href="#formations" data-hf="tp"><b>Titres professionnels</b><span>En formation continue ou en apprentissage</span></a>
     <a href="#apprentissage"><b>Apprentissage</b><span>Formation en alternance, financée par l’OPCO de l’employeur après accord</span></a>
     <a href="#formations" data-hf="numerique"><b>Numérique et intelligence artificielle</b><span>Créer son site internet avec l’IA</span></a>
-   </div>
+    </div>
   </div>
 </section>
 
@@ -677,7 +684,7 @@ section.pg2 .card,section.pg .access-box{background:#fff;border-radius:14px;box-
         <a href="#qualite">Résultats et qualité</a><br><a href="#resultats-anterieurs">Résultats antérieurs</a><br><a href="#resultats-certifications">Résultats des certifications</a><br><a href="#reclamations">Réclamations</a><br><a href="#documents">Documents à télécharger</a><br><a href="#accessibilite">Handicap et mobilité</a><br><a href="#moyens">Moyens et équipe</a><br><a href="mentions-legales.html">Mentions légales</a> · <a href="mentions-legales.html#rgpd">Confidentialité</a> · <a href="cgv.html">CGV</a>
       </div>
     </div>
-    <div class="legal">Version 2.2 · mise à jour le 5 décembre 2026 · Conception et direction éditoriale : Rachad MOHAMED · © <span id="year"></span> 3AIM CFA · SIRET 937 988 905 00017 · NDA 04973634297 · Certifié Qualiopi n° 535011-1</div>
+    <div class="legal">Version 2.3 · mise à jour le 5 décembre 2026 · Conception et direction éditoriale : Rachad MOHAMED · © <span id="year"></span> 3AIM CFA · SIRET 937 988 905 00017 · NDA 04973634297 · Certifié Qualiopi n° 535011-1</div>
   </div>
 </footer>
 
@@ -1117,12 +1124,33 @@ section[data-page]{scroll-margin-top:84px}
   const SOUS=["anterieurs","certifications","reclamations","documents","handicap","moyens"];
   const fil=document.getElementById("fil"),ch=document.getElementById("fil-ch");
   function maj(){const v=[...document.querySelectorAll("[data-page]")].find(x=>!x.hidden);const page=v?v.dataset.page.split(" ")[0]:"accueil";
-    fil.hidden=page==="accueil";if(fil.hidden)return;
+    fil.hidden=false;if(page==="accueil"){ch.innerHTML='<li aria-current="page"><b>Accueil</b></li>';return;} /* v2.3 : flèches et chemin aussi sur l’Accueil */
     const it=[["accueil","Accueil"]];if(SOUS.includes(page))it.push([ANC.qualite,NOM.qualite]);it.push([ANC[page],NOM[page]]);
     ch.innerHTML=it.map((x,i)=>i===it.length-1?`<li aria-current="page"><b>${x[1]}</b></li>`:`<li><a href="#${x[0]}">${x[1]}</a></li>`).join("")}
   fil.addEventListener("click",e=>{const b=e.target.closest("[data-nav]");if(!b)return;b.dataset.nav==="back"?history.back():history.forward()});
   window.addEventListener("hashchange",()=>setTimeout(maj,0));maj();
 })();
 </script>
+<style>
+/* v2.3 : bande bleue de même hauteur sur toutes les pages (écrans d’ordinateur ; hauteur automatique sur petits écrans) */
+@media (min-width:1000px){
+  body .ph, body .hero{height:440px;padding:0!important;display:flex;align-items:center;box-sizing:border-box}
+  body .ph>.wrap, body .hero>.wrap{width:100%}
+}
+/* Accueil : texte seul dans la bande, les 6 domaines passent dessous */
+body .hero-grid.hero-seul{grid-template-columns:minmax(0,1fr)}
+body .hero-seul h1{max-width:none;font-size:var(--fs-h2);margin:0 0 var(--sp-3)}
+body .hero-seul .ctas{margin-top:var(--sp-4)}
+body .hero-seul h1 br{display:none}
+body .domaines{background:linear-gradient(180deg,#f3f6fb 0%,#e9eff8 100%);padding:var(--sp-6) 0}
+body .domaines h2{margin-top:var(--sp-1)}
+body .domaines-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3);margin-top:var(--sp-4)}
+body .domaines-grid a{background:#fff;color:var(--navy);border:1px solid #e6ebf3;border-left:4px solid var(--orange);box-shadow:0 8px 26px rgba(18,33,63,.08)}
+body .domaines-grid a:hover{background:#fff7ef}
+body .domaines-grid b{color:var(--navy)}
+body .domaines-grid span{color:#4a5874}
+@media (max-width:900px){body .domaines-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){body .domaines-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
 </body>
 </html>
