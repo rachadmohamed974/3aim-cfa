@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /index-ancien-2026-12-05.html
+Sitemap: https://3aim.fr/sitemap.xml
