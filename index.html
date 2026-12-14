@@ -237,7 +237,7 @@ section.pg2 .card,section.pg .access-box{background:#fff;border-radius:14px;box-
   function today(){var t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())}
   function code(s){return s.code||s.f}
   function fdl(s){return P(s).toLocaleDateString("fr-FR")}
-  function inscrire(s,type){var sel=document.getElementById("f-formation"),msg=document.getElementById("f-msg");
+  function inscrire(s,type){var sel=document.getElementById("f-formation"),msg=document.getElementById("f-msg");window.CAL_CHOIX={s:s,type:type};
     if(sel){var b=String(s.f).toLowerCase(),o=[].slice.call(sel.options).filter(function(x){var a=x.text.toLowerCase();return x.value&&(a.indexOf(b.slice(0,12))>=0||b.indexOf(a.slice(0,12))>=0)})[0];if(o)sel.value=o.value}
     if(msg)msg.value=(type==="i"?"Inscription":"Demande de devis")+" – session « "+s.f+" » du "+fdl(s.d)+(s.e&&s.e!==s.d?" au "+fdl(s.e):"")+" ("+(s.lieu||"Saint-André")+").\nNombre de participants : ";
     window.goTo("demande");setTimeout(function(){if(msg)msg.focus()},500)}
@@ -254,8 +254,14 @@ section.pg2 .card,section.pg .access-box{background:#fff;border-radius:14px;box-
     var h="",last="";V.forEach(function(s){var m=s.d.slice(0,7);if(m!==last){h+='<h3 class="cal-m">'+P(m+"-01").toLocaleDateString("fr-FR",{month:"long",year:"numeric"})+'</h3>';last=m}h+=card(s,ALL.indexOf(s))});L.innerHTML=window.ty?window.ty(h):h}
   F.addEventListener("click",function(e){var b=e.target.closest("button");if(b){OFF=b.getAttribute("data-c");render()}});
   L.addEventListener("click",function(e){var a=e.target.closest("[data-i]");if(!a)return;e.preventDefault();inscrire(ALL[+a.getAttribute("data-i")],a.getAttribute("data-t"))});
-  fetch(API,{credentials:"omit",redirect:"follow"}).then(function(r){return r.json()}).then(function(d){
-    if(!d||d.ok===false)throw new Error("indispo");window.RES_DATA=(d.sessions||[]).filter(function(x){return x&&x._res})[0]||null;if(window.resUpdated)window.resUpdated();window.CAT_DATA=(d.sessions||[]).filter(function(x){return x&&x._cat})[0]||null;d.sessions=(d.sessions||[]).filter(function(x){return x&&!x._res&&!x._cat});
+  /* v2.4 (11/12/2026) : les sessions viennent de Lakaz Pro (sessions « Ouvertes sur le site », places restantes) ;
+     l'ancien programme continue de donner les résultats, le catalogue et les titres pros « Je candidate ». */
+  var LP="https://firestore.googleapis.com/v1/projects/aim-digital-8617d/databases/(default)/documents/site_sessions/3aim-cfa?key=AIzaSyCF37wxDN7fS1Mi56uvai2K0_hSxxGb3hE";
+  var lpP=fetch(LP,{credentials:"omit",cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("lp");return r.json()}).then(function(j){var f=j.fields||{};return{maj:f.maj&&f.maj.stringValue,sessions:JSON.parse(f.json&&f.json.stringValue||"[]")}}).catch(function(){return null});
+  var oldP=fetch(API,{credentials:"omit",redirect:"follow"}).then(function(r){return r.json()}).catch(function(){return null});
+  Promise.all([lpP,oldP]).then(function(R){var lp=R[0],d=R[1];
+    if(!lp&&(!d||d.ok===false))throw new Error("indispo");d=d&&d.ok!==false?d:{sessions:[]};
+    if(lp){var autres=(d.sessions||[]).filter(function(x){return x&&(x._res||x._cat||(x.tp&&!lp.sessions.some(function(y){return y.f===x.f&&y.d===x.d})))});d.sessions=lp.sessions.concat(autres);if(lp.maj)d.maj=lp.maj}window.RES_DATA=(d.sessions||[]).filter(function(x){return x&&x._res})[0]||null;if(window.resUpdated)window.resUpdated();window.CAT_DATA=(d.sessions||[]).filter(function(x){return x&&x._cat})[0]||null;d.sessions=(d.sessions||[]).filter(function(x){return x&&!x._res&&!x._cat});
     var t=today();ALL=(d.sessions||[]).filter(function(s){return P(s.e||s.d)>=t}).sort(function(a,b){return a.d.localeCompare(b.d)});window.CAL_SESS=ALL;if(window.calUpdated)window.calUpdated();
     if(d.maj)M.textContent="Mis à jour le "+new Date(d.maj).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});render()
   }).catch(function(){window.RES_FAIL=true;if(window.resUpdated)window.resUpdated();L.innerHTML='<p class="cal-msg">Le calendrier est momentanément indisponible. Appelez-nous au 0692 09 85 92 ou <a href="#demande">faites une demande</a>.</p>'});
@@ -291,6 +297,59 @@ section.pg2 .card,section.pg .access-box{background:#fff;border-radius:14px;box-
       <p><b>Coût :</b> la formation est gratuite pour l’apprenti. Elle est financée par l’OPCO de l’employeur, selon le niveau de prise en charge du titre préparé et après accord de l’OPCO. L’apprenti est rémunéré selon son âge et son année de contrat.</p>
       <p><b>Accompagnement :</b> suivi par le CFA en lien avec le maître d’apprentissage, aide sur le logement, le transport et les aides financières, information sur la mobilité nationale et internationale. Référent handicap et mobilité : Rachad MOHAMED (0692 09 85 92).</p>
     </div>
+      <div class="fin-box" id="financement-titres">
+      <span class="eyebrow">Titres professionnels</span>
+      <h3>Qui paie ma formation&nbsp;? Suis-je rémunéré&nbsp;?</h3>
+      <p class="fin-intro">Pour préparer un titre professionnel chez 3AIM CFA, deux parcours sont possibles. Dans les deux cas, la formation ne vous coûte rien si votre financement est accepté.</p>
+      <div class="fin-grid">
+        <div class="fin-col">
+          <div class="fin-tag">Parcours 1</div>
+          <h4>En alternance</h4>
+          <p class="fin-sous">Contrat d’apprentissage ou de professionnalisation</p>
+          <ul>
+            <li><b>Formation :</b> payée par l’OPCO de l’employeur. Gratuite pour vous.</li>
+            <li><b>Rémunération :</b> un salaire versé par l’employeur, en pourcentage du SMIC, selon votre âge et votre année de contrat. <a href="#apprentis-infos">Voir la grille</a></li>
+            <li><b>Rythme :</b> 1 jour par semaine au centre, 4 jours en entreprise.</li>
+          </ul>
+        </div>
+        <div class="fin-col">
+          <div class="fin-tag">Parcours 2</div>
+          <h4>En formation continue longue</h4>
+          <p class="fin-sous">Demandeurs d’emploi · 5 à 6 mois, stage en entreprise compris</p>
+          <div class="fin-choix">
+            <div class="fin-opt">
+              <b>Avec France Travail (AIF)</b>
+              <p>France Travail paie la formation. Vous gardez vos allocations chômage si vous y avez droit ; sinon, une rémunération de stagiaire peut vous être versée.</p>
+            </div>
+            <div class="fin-ou">ou</div>
+            <div class="fin-opt">
+              <b>Avec la Région Réunion (PASS FORMATION)</b>
+              <p>La Région paie la formation et peut vous verser une rémunération mensuelle, payée par l’ASP. Nos parcours comptent 30 h par semaine au centre.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="fin-note">Le montant de votre rémunération dépend de votre situation : nous vous aidons à monter votre dossier dès l’entretien d’admission.</p>
+      <a class="btn" href="#demande">Je demande mon parcours</a>
+    </div>
+<style>
+.fin-box{margin-top:28px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+.fin-box h3{color:var(--navy);margin:4px 0 8px}
+.fin-intro{color:var(--muted);margin:0 0 18px}
+.fin-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:16px}
+.fin-col{background:var(--soft);border-radius:12px;padding:18px}
+.fin-tag{display:inline-block;background:var(--orange);color:#fff;font-weight:700;font-size:.78rem;padding:3px 10px;border-radius:20px;margin-bottom:8px}
+.fin-col h4{margin:0;color:var(--navy);font-size:1.1rem}
+.fin-sous{color:var(--muted);font-size:.85rem;margin:2px 0 12px}
+.fin-col ul{margin:0;padding-left:18px}.fin-col li{margin-bottom:8px;font-size:.95rem}
+.fin-choix{display:flex;gap:10px;align-items:stretch}
+.fin-opt{flex:1;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}
+.fin-opt b{color:var(--navy);display:block;margin-bottom:4px}.fin-opt p{margin:0;font-size:.92rem}
+.fin-ou{align-self:center;font-weight:700;color:var(--orange)}
+.fin-note{font-size:.88rem;color:var(--muted);margin:16px 0 12px}
+@media(max-width:760px){.fin-grid{grid-template-columns:1fr}.fin-choix{flex-direction:column}.fin-ou{align-self:flex-start}}
+</style>
+
   </div>
 </section>
 
@@ -684,7 +743,7 @@ section.pg2 .card,section.pg .access-box{background:#fff;border-radius:14px;box-
         <a href="#qualite">Résultats et qualité</a><br><a href="#resultats-anterieurs">Résultats antérieurs</a><br><a href="#resultats-certifications">Résultats des certifications</a><br><a href="#reclamations">Réclamations</a><br><a href="#documents">Documents à télécharger</a><br><a href="#accessibilite">Handicap et mobilité</a><br><a href="#moyens">Moyens et équipe</a><br><a href="mentions-legales.html">Mentions légales</a> · <a href="mentions-legales.html#rgpd">Confidentialité</a> · <a href="cgv.html">CGV</a>
       </div>
     </div>
-    <div class="legal">Version 2.3 · mise à jour le 5 décembre 2026 · Conception et direction éditoriale : Rachad MOHAMED · © <span id="year"></span> 3AIM CFA · SIRET 937 988 905 00017 · NDA 04973634297 · Certifié Qualiopi n° 535011-1</div>
+    <div class="legal">Version 2.5 · mise à jour le 14 décembre 2026 · Conception et direction éditoriale : Rachad MOHAMED · © <span id="year"></span> 3AIM CFA · SIRET 937 988 905 00017 · NDA 04973634297 · Certifié Qualiopi n° 535011-1</div>
   </div>
 </footer>
 
@@ -903,8 +962,23 @@ form.addEventListener("invalid", e=>{
   msg.textContent = "Merci de compléter : " + (e.target.type==="checkbox" ? "la case d’accord (données personnelles)" : champ) + ".";
 }, true);
 
+// v2.4 (11/12/2026) : une inscription à une session du calendrier (bouton « S'inscrire ») est aussi déposée dans Lakaz Pro (« À confirmer » sur la session).
+// Le mail de la demande part comme avant. Rien n'est lu en retour : le site ne peut que déposer.
+function versLakazPro(){
+  const c = window.CAL_CHOIX; window.CAL_CHOIX = null;
+  if(!c || c.type!=="i" || !c.s || !c.s.lp || !c.s.id) return;
+  const v = n => String((form.elements[n] && form.elements[n].value) || "").trim();
+  const prof = form.querySelector('input[name="Profil"]:checked');
+  const champs = { socId:"3aim-cfa", sessionId:String(c.s.id).slice(0,80), session:(c.s.f+" du "+c.s.d.split("-").reverse().join("/")).slice(0,200),
+    nom:v("Nom").slice(0,120), mail:v("email").slice(0,120), tel:v("Telephone").slice(0,40), entreprise:v("Entreprise").slice(0,150),
+    profil:(prof?prof.value:"").slice(0,40), message:v("Message").slice(0,2000), recue:new Date().toISOString().slice(0,16), etat:"nouvelle" };
+  const fields = {}; for(const k in champs) fields[k] = { stringValue: champs[k] };
+  fetch("https://firestore.googleapis.com/v1/projects/aim-digital-8617d/databases/(default)/documents/site_inscriptions?key=AIzaSyCF37wxDN7fS1Mi56uvai2K0_hSxxGb3hE",
+    { method:"POST", credentials:"omit", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ fields }) }).catch(()=>{});
+}
 form.addEventListener("submit", async e=>{
   e.preventDefault();
+  if(!(form.elements["_honey"] && form.elements["_honey"].value)) versLakazPro();
   // (anti-spam : le champ _honey est filtré par FormSubmit côté serveur, plus de blocage silencieux ici)
   const btn = form.querySelector("button[type=submit]");
   btn.disabled = true; btn.textContent = "Envoi en cours…";
