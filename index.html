@@ -84,7 +84,7 @@ section.pg2 .card,section.pg .access-box{background:#fff;border-radius:14px;box-
       <a href="#accueil">Accueil</a>
       <a href="#formations">Formations</a>
       <a href="#calendrier">Calendrier</a>
-      <a href="#apprentissage">Apprentissage</a>
+      <a href="#apprentissage">Financement</a>
       <a href="#qualite">Résultats et qualité</a>
       <a href="#nous-contacter">Contact</a>
       <a class="tel-top" href="tel:+262692098592"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> 0692 09 85 92</a>
@@ -163,7 +163,8 @@ section.pg2 .card,section.pg .access-box{background:#fff;border-radius:14px;box-
   </div></div>
   <div class="wrap">
     <p class="lead" style="max-width:none;margin-bottom:22px">La durée, les objectifs, les prérequis, les méthodes et les modalités d’évaluation figurent dans le programme de chaque formation, téléchargeable ci-dessous ou envoyé sur simple demande. Les dates sont dans le <a href="#calendrier">calendrier</a>. Le tarif par participant est indiqué sur chaque formation ; un devis précis est établi selon le nombre de participants et le lieu. Tous nos tarifs sont nets de taxe : 3AIM CFA est exonéré de TVA au titre de la formation professionnelle continue (article 261-4-4° a du CGI).</p>
-    <div class="cat-acces" role="group" aria-label="Accès rapide au catalogue"><button class="chip" data-f="courtes">Formations courtes</button><button class="chip" data-f="tp">Titres professionnels</button><button class="chip" data-f="apprentissage">Apprentissage</button><button class="chip" data-f="numerique">Numérique et IA</button></div>
+    <div class="cat-acces" role="group" aria-label="Accès rapide au catalogue"><button class="chip" data-f="courtes">Formations courtes</button><button class="chip" data-f="tp">Titres professionnels</button><button class="chip" data-f="numerique">Numérique et IA</button></div>
+    <div class="tp-mode" id="tp-mode" role="group" aria-label="Je veux me former" hidden><span class="t">Je veux me former :</span><button type="button" class="sc on" data-m="deux">Les deux</button><button type="button" class="sc" data-m="fc">En formation continue</button><button type="button" class="sc" data-m="app">En apprentissage</button></div>
     <div class="cat-recherche"><label for="f-search">Rechercher une formation</label><input id="f-search" type="search" placeholder="Ex. : SST, chariot, assistant…" autocomplete="off"></div>
     <p class="cat-compte" id="cat-compte" role="status" aria-live="polite"></p>
     <div class="filters">
@@ -272,16 +273,16 @@ section.pg2 .card,section.pg .access-box{background:#fff;border-radius:14px;box-
   <div class="ph"><div class="wrap">
     <div class="band band-ph">
       <div>
-        <span class="eyebrow">Apprentissage · inscriptions ouvertes</span>
-        <h2>Nos titres professionnels en apprentissage</h2>
-        <p>Se former gratuitement tout en étant rémunéré, au sein d’une entreprise qui recrute et forme.</p>
+        <span class="eyebrow">Financement · formation continue et apprentissage</span>
+        <h2>Qui paie ma formation&nbsp;? Suis-je rémunéré&nbsp;?</h2>
+        <p>En formation continue, votre financeur (France Travail ou Région Réunion) peut payer la formation. En apprentissage, vous vous formez gratuitement tout en étant payé(e), au sein d’une entreprise qui recrute et forme.</p>
         <a class="btn" href="#demande" style="margin-top:12px">Je m’inscris en apprentissage</a>
       </div>
       <div class="stats">
-        <div class="stat"><b>0 €</b><span>pour l’apprenti</span></div>
-        <div class="stat"><b>25 %</b><span>du contrat au CFA</span></div>
-        <div class="stat"><b>OPCO</b><span>financement par l’OPCO de l’employeur, après accord de prise en charge</span></div>
-        <div class="stat"><b>RNCP</b><span>titre professionnel enregistré au RNCP</span></div>
+        <div class="stat"><b>0 €</b><span>à payer pour vous, si votre financement est accepté</span></div>
+        <div class="stat"><b>AIF · PASS</b><span>formation continue : France Travail ou Région Réunion</span></div>
+        <div class="stat"><b>OPCO</b><span>apprentissage : formation payée par l’OPCO de l’employeur, après accord</span></div>
+        <div class="stat"><b>Salaire</b><span>en apprentissage, selon votre âge</span></div>
       </div>
     </div>
   </div></div>
@@ -360,12 +361,12 @@ section.pg2 .card,section.pg .access-box{background:#fff;border-radius:14px;box-
     <div class="grid g2" style="margin-top:20px;align-items:start">
       <div class="card">
         <h3>Rémunération de l’apprenti</h3>
-        <p style="color:var(--muted);font-size:.9rem">Pourcentage du SMIC (ou du salaire minimum conventionnel s’il est plus favorable, à partir de 21 ans).</p>
-        <div class="tbl-wrap"><table class="ind"><thead><tr><th>Âge</th><th>1re année</th><th>2e année</th><th>3e année</th></tr></thead><tbody>
-          <tr><td>16 à 17 ans</td><td>27 %</td><td>39 %</td><td>55 %</td></tr>
-          <tr><td>18 à 20 ans</td><td>43 %</td><td>51 %</td><td>67 %</td></tr>
-          <tr><td>21 à 25 ans</td><td>53 %</td><td>61 %</td><td>78 %</td></tr>
-          <tr><td>26 ans et plus</td><td>100 %</td><td>100 %</td><td>100 %</td></tr>
+        <p style="color:var(--muted);font-size:.9rem">Salaire <b>brut par mois</b> (temps plein, 35 h par semaine), calculé sur le SMIC au 1<sup>er</sup> décembre 2026 : 1 897,35 € brut. Sous chaque montant, le pourcentage du SMIC (ou du salaire minimum conventionnel s’il est plus favorable, à partir de 21 ans). Montants arrondis à l’euro ; ils changent quand le SMIC augmente.</p>
+        <div class="tbl-wrap"><table class="ind remu-tbl"><thead><tr><th>Âge</th><th>1re année</th><th>2e année</th><th>3e année</th></tr></thead><tbody>
+          <tr><td>16 à 17 ans</td><td><b>512 €</b><small>27 %</small></td><td><b>740 €</b><small>39 %</small></td><td><b>1 044 €</b><small>55 %</small></td></tr>
+          <tr><td>18 à 20 ans</td><td><b>816 €</b><small>43 %</small></td><td><b>968 €</b><small>51 %</small></td><td><b>1 271 €</b><small>67 %</small></td></tr>
+          <tr><td>21 à 25 ans</td><td><b>1 006 €</b><small>53 %</small></td><td><b>1 157 €</b><small>61 %</small></td><td><b>1 480 €</b><small>78 %</small></td></tr>
+          <tr><td>26 ans et plus</td><td><b>1 897 €</b><small>100 %</small></td><td><b>1 897 €</b><small>100 %</small></td><td><b>1 897 €</b><small>100 %</small></td></tr>
         </tbody></table></div>
       </div>
       <div class="card">
@@ -736,14 +737,14 @@ section.pg2 .card,section.pg .access-box{background:#fff;border-radius:14px;box-
       </div>
       <div>
         <h2 class="foot-t">Liens</h2>
-        <a href="#formations">Formations</a><br><a href="#apprentissage">Apprentissage</a><br><a href="#demande">Demande de devis</a><br><a href="https://espace.3aim.fr/">Espace client</a>
+        <a href="#formations">Formations</a><br><a href="#apprentissage">Financement et apprentissage</a><br><a href="#demande">Demande de devis</a><br><a href="https://espace.3aim.fr/">Espace client</a>
       </div>
       <div>
         <h2 class="foot-t">Informations</h2>
         <a href="#qualite">Résultats et qualité</a><br><a href="#resultats-anterieurs">Résultats antérieurs</a><br><a href="#resultats-certifications">Résultats des certifications</a><br><a href="#reclamations">Réclamations</a><br><a href="#documents">Documents à télécharger</a><br><a href="#accessibilite">Handicap et mobilité</a><br><a href="#moyens">Moyens et équipe</a><br><a href="mentions-legales.html">Mentions légales</a> · <a href="mentions-legales.html#rgpd">Confidentialité</a> · <a href="cgv.html">CGV</a>
       </div>
     </div>
-    <div class="legal">Version 2.5 · mise à jour le 14 décembre 2026 · Conception et direction éditoriale : Rachad MOHAMED · © <span id="year"></span> 3AIM CFA · SIRET 937 988 905 00017 · NDA 04973634297 · Certifié Qualiopi n° 535011-1</div>
+    <div class="legal">Version 2.6 · mise à jour le 16 décembre 2026 · Conception et direction éditoriale : Rachad MOHAMED · © <span id="year"></span> 3AIM CFA · SIRET 937 988 905 00017 · NDA 04973634297 · Certifié Qualiopi n° 535011-1</div>
   </div>
 </footer>
 
@@ -864,15 +865,19 @@ const lkEur=v=>Number(v).toLocaleString("fr-FR",{minimumFractionDigits:Number.is
 function tpFC(L){const fc=(L||[]).find(p=>!p.ap);if(!fc)return null;const ch=Number(fc.ch)||0,th=Number(fc.th)||TP_TH;return {fc,ch,eh:Number(fc.eh)||0,th,tot:ch?Math.round(ch*th):0}}
 function tpFace(f,L){const fc=tpFC(L),ap=(L||[]).find(p=>p.ap);let h="";
   const dFC=fc?(fc.ch?lkH(fc.ch)+" h en centre"+(fc.eh?" + "+lkH(fc.eh)+" h de stage en entreprise":""):lkDur(fc.fc)):"";
-  h+=`<div class="lk-l"><b>En formation continue :</b> ${dFC?lkE(dFC)+" · ":""}4 jours par semaine en centre (lundi, mardi, jeudi, vendredi ; pas de cours le mercredi) · entrée à chaque nouvelle promotion, inscription jusqu'à 1 mois avant le démarrage.</div>`;
-  h+=`<div class="lk-l"><b>En contrat d'apprentissage ou de professionnalisation :</b> ${ap?lkE(lkDur(ap))+" · ":""}alternance entre le centre et l’entreprise, selon le calendrier d’alternance remis avant la signature du contrat (au moins 25 % de la durée du contrat en centre).</div>`;
+  if(TPM!=="app")h+=`<div class="lk-l"><b>En formation continue :</b> ${dFC?lkE(dFC)+" · ":""}4 jours par semaine en centre (lundi, mardi, jeudi, vendredi ; pas de cours le mercredi) · entrée à chaque nouvelle promotion, inscription jusqu'à 1 mois avant le démarrage.</div>`;
+  if(TPM!=="fc")h+=`<div class="lk-l"><b>En contrat d'apprentissage ou de professionnalisation :</b> ${ap?lkE(lkDur(ap))+" · ":""}alternance entre le centre et l’entreprise, selon le calendrier d’alternance remis avant la signature du contrat (au moins 25 % de la durée du contrat en centre).</div>`;
   const pr=(fc&&fc.fc)||ap;if(pr)h+=`<div class="lk-l"><b>Prérequis :</b> ${lkE(lkShort(lkPre(pr),130))}</div>`;return h}
 function tpPrix(L){const fc=tpFC(L);const a=fc&&fc.tot?`Formation continue : ${lkH(fc.ch)} h × ${lkEur(fc.th)} = ${lkEur(fc.tot)} net de taxe`:`Formation continue : ${lkEur((fc&&fc.th)||TP_TH)} net de taxe par heure en centre`;
-  return a+"<br>Contrat d'apprentissage ou de professionnalisation : sans frais pour l'apprenti ; financement par l'OPCO de l'employeur selon le niveau de prise en charge du titre"}
+  const b="Contrat d'apprentissage ou de professionnalisation : sans frais pour l'apprenti ; financement par l'OPCO de l'employeur selon le niveau de prise en charge du titre";
+  return TPM==="fc"?a:TPM==="app"?b:a+"<br>"+b}
 function lkFace(f,L){if(f.cat==="tp")return tpFace(f,L);if(!L||!L.length)return"";let h="";
   if(false){}
   else h+=`<div class="lk-l"><b>Prérequis :</b> ${lkE(lkShort(lkPre(L[0]),130))}</div>`;
   return h}
+let TPM="deux",TP_MODE="deux";
+function REMUH(){const A='<p><b>En apprentissage :</b> vous êtes payé(e) chaque mois, selon votre âge.</p><a class="remu-btn" href="#apprentis-infos">Voir la grille selon mon âge →</a>',F='<p><b>En formation continue :</b> rémunération selon votre financeur, possible avec France Travail ou la Région Réunion. <a href="#financement-titres">En savoir plus</a></p>';
+  return '<div class="remu">'+(TPM==="fc"?F:TPM==="app"?A:A+F)+'</div>'}
 function lkPrix(f,L){if(f.cat==="tp")return tpPrix(L);if(!L||!L.length)return f.prix;const P=L.filter(p=>p.prix);if(!P.length)return f.prix;return P.length===L.length?P.map(p=>p.prix).join(" · "):f.prix}
 function lkDetail(f,L){if(!L||!L.length)return"";const one=L.length===1;
   return `<div class="lk-d">`+L.map(p=>{const tt=one?"":(f.cat==="tp"?(p.ap?"En apprentissage":"En formation continue"):p.t);
@@ -895,6 +900,8 @@ function fTile(f){const m=(f.t.match(/\(([^)]+)\)\s*$/)||[])[1];let s=m||f.t.spl
   if(!m)s=K[s]||s;if(/^Autorisation/.test(f.t))s=(f.t.split("– ")[1]||"").replace(/\s*\(.*$/,"").toUpperCase();if(/^MAC SST/.test(f.t))s="MAC SST";if(/^MAC Acteur/.test(f.t))s="MAC PRAP";if(/^H0B0/.test(s))s="ÉLEC";
   return `<div class="f-tile f-${f.cat}" aria-hidden="true"><b>${s}</b></div>`}
 function render(filter){
+  if(filter==="apprentissage"){filter="tp";TP_MODE="app";}
+  TPM=filter==="tp"?TP_MODE:"deux";{const z=document.getElementById("tp-mode");if(z){z.hidden=filter!=="tp";z.querySelectorAll(".sc").forEach(b=>b.classList.toggle("on",b.dataset.m===TP_MODE));}}
   CUR = filter;
   grid.innerHTML = "";
   const _q=(document.getElementById("f-search")||{}).value||"",_n=x=>String(x||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();let _c=0;
@@ -902,10 +909,10 @@ function render(filter){
     const LK=lkProgs(f);if(LK&&LK.length&&LK.every(p=>p.hors))return;
     const el = document.createElement("article");
     el.className = "card formation";
-    const progs = (f.p||[]).map(([l,id])=>`<a class="dl" href="${DL(id)}" data-lkdl="${id}" data-lkform="opt" data-lkdoc="${(f.t+" – "+l).replace(/"/g,"&quot;")}" data-lkname="${id.endsWith(".pdf")?id.split("/").pop():"Programme_"+(f.t+"_"+l).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,"").slice(0,70)+".pdf"}"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> ${l} (PDF)</a>`).join("");
+    const progs = (f.p||[]).filter(([l])=>TPM==="deux"||f.cat!=="tp"||(TPM==="app")===/apprentissage/i.test(l)).map(([l,id])=>`<a class="dl" href="${DL(id)}" data-lkdl="${id}" data-lkform="opt" data-lkdoc="${(f.t+" – "+l).replace(/"/g,"&quot;")}" data-lkname="${id.endsWith(".pdf")?id.split("/").pop():"Programme_"+(f.t+"_"+l).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,"").slice(0,70)+".pdf"}"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> ${l} (PDF)</a>`).join("");
     el.innerHTML = ty(`${fTile(f)}<span class="tag ${f.cat==='tp'?'tp':''}">${LABEL[f.cat]}</span>
       <h3>${ty(f.t)}</h3>
-      <div class="meta">${ty(f.m)}${f.rncp?` · ${f.rncp}`:''}</div>${ty(lkFace(f,LK))}${ty(nextHTML(f))}${lkPrix(f,LK)?`<div class="prix">${ty(lkPrix(f,LK))}${f.cat!=='tp'?' · net de taxe':''}</div>`:""}${f.cat==='tp'?'<div class="meta app">Possible en apprentissage</div>'+candBtn(f):''}
+      <div class="meta">${ty(f.m)}${f.rncp?` · ${f.rncp}`:''}</div>${ty(lkFace(f,LK))}${ty(nextHTML(f))}${lkPrix(f,LK)?`<div class="prix">${ty(lkPrix(f,LK))}${f.cat!=='tp'?' · net de taxe':''}</div>`:""}${f.cat==='tp'?(TPM!=="deux"?'':'<div class="meta app">Possible en apprentissage</div>')+REMUH()+candBtn(f):''}
       <details class="fold"><summary><span class="ouvrir">Voir le détail et les programmes</span><span class="fermer">Masquer le détail</span></summary>
         <p>${ty(f.d)}</p>${ty(lkDetail(f,LK))}
         ${f.rncp?`<div class="acces-in tp-info"><p><b>Certification :</b> titre professionnel du ministère du Travail, enregistré au RNCP sous le n° <a href="https://www.francecompetences.fr/recherche/rncp/${f.rncp.slice(4)}/" target="_blank" rel="noopener">${f.rncp}</a>. Composé de blocs de compétences (CCP) validables séparément. Examen organisé par 3AIM CFA, centre agréé par la DEETS de La Réunion pour 9 titres (agrément en cours pour SAMA).</p>
@@ -921,7 +928,7 @@ function render(filter){
     {const _a=el.querySelector("a.ask");if(_a)_a.dataset.f=f.t;}
     grid.appendChild(el);_c++;
   });
-  const _cp=document.getElementById("cat-compte");if(_cp)_cp.textContent=_c?(_c+" formation"+(_c>1?"s":"")+(filter==="apprentissage"?" accessibles en apprentissage":"")):"Aucune formation ne correspond à votre recherche. Appelez-nous au 0692 09 85 92 : nous étudions toute demande.";
+  const _cp=document.getElementById("cat-compte");if(_cp)_cp.textContent=_c?(_c+" formation"+(_c>1?"s":"")+(TPM==="app"?" accessibles en apprentissage":TPM==="fc"?" en formation continue":"")):"Aucune formation ne correspond à votre recherche. Appelez-nous au 0692 09 85 92 : nous étudions toute demande.";
 }
 {const _s=document.getElementById("f-search");if(_s)_s.addEventListener("input",()=>render(CUR));}
 render("all");lkMaj();
@@ -935,6 +942,7 @@ render("all");lkMaj();
 });
 const other = document.createElement("option"); other.textContent = "Autre / je ne sais pas encore"; select.appendChild(other);
 
+document.querySelectorAll("#tp-mode .sc").forEach(b=>b.addEventListener("click",()=>{TP_MODE=b.dataset.m;render(CUR);}));
 document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{
   document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));
   c.classList.add("active"); render(c.dataset.f);
@@ -1031,6 +1039,18 @@ document.getElementById("year").textContent = new Date().getFullYear();
 .formation .next b{font-weight:700}
 .formation .next.full{color:var(--muted)}
 .formation .next:hover{text-decoration:underline}
+table.ind.remu-tbl{min-width:0}table.ind.remu-tbl td b{display:block;color:#12213F;white-space:nowrap}table.ind.remu-tbl td small{color:var(--muted,#666)}
+.tp-mode{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 4px;padding:10px 14px;background:#fff;border:1px solid #e1e7f0;border-radius:12px;width:fit-content;max-width:100%}
+.tp-mode[hidden]{display:none}
+.tp-mode .t{font-size:.85rem;color:var(--muted,#555);margin-right:4px}
+.tp-mode .sc{font:inherit;cursor:pointer;border:1.5px solid #E87722;color:#B4500F;border-radius:999px;padding:6px 14px;font-weight:700;font-size:.85rem;background:#fff}
+.tp-mode .sc.on{background:#E87722;color:#fff}
+.tp-mode .sc:focus-visible{outline:2px solid #12213F;outline-offset:2px}
+.formation .remu{margin-top:10px;background:#eef2f8;border-left:3px solid #12213F;border-radius:8px;padding:10px 12px;font-size:.85rem;line-height:1.45;color:#12213F}
+.formation .remu p{margin:0 0 6px}.formation .remu p:last-child{margin:8px 0 0}
+.formation .remu a{color:#B4500F;font-weight:600}
+.formation .remu .remu-btn{display:inline-block;background:#E87722;color:#fff;text-decoration:none;border-radius:999px;padding:5px 12px;font-size:.82rem;font-weight:700}
+.formation .remu .remu-btn:hover,.formation .remu .remu-btn:focus{background:#c9600f;color:#fff}
 .formation .prix{display:inline-block;margin-top:6px;background:#FDEBDC;color:#B4500F;font-weight:700;font-size:.85rem;border-radius:999px;padding:3px 10px;width:fit-content;align-self:flex-start}
 .fold{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
 .fold summary{cursor:pointer;font-weight:600;color:var(--navy);list-style:none;font-size:.92rem}
@@ -1057,7 +1077,7 @@ section[data-page]{scroll-margin-top:84px}
 <script>
 // ===== Navigation par pages (un seul fichier, une "page" par rubrique) =====
 (function(){
-  const TITRES={accueil:"3AIM CFA – Centre de formation et CFA à Saint-André, La Réunion",formations:"Formations – 3AIM CFA",calendrier:"Calendrier des sessions – 3AIM CFA",apprentissage:"Apprentissage – 3AIM CFA",qualite:"Résultats et qualité – 3AIM CFA",anterieurs:"Résultats antérieurs – 3AIM CFA",certifications:"Résultats des certifications – 3AIM CFA",reclamations:"Réclamations – 3AIM CFA",documents:"Documents à télécharger – 3AIM CFA",handicap:"Handicap et mobilité – 3AIM CFA",moyens:"Nos moyens et notre équipe – 3AIM CFA",contact:"Devis et contact – 3AIM CFA"};
+  const TITRES={accueil:"3AIM CFA – Centre de formation et CFA à Saint-André, La Réunion",formations:"Formations – 3AIM CFA",calendrier:"Calendrier des sessions – 3AIM CFA",apprentissage:"Financement et rémunération – 3AIM CFA",qualite:"Résultats et qualité – 3AIM CFA",anterieurs:"Résultats antérieurs – 3AIM CFA",certifications:"Résultats des certifications – 3AIM CFA",reclamations:"Réclamations – 3AIM CFA",documents:"Documents à télécharger – 3AIM CFA",handicap:"Handicap et mobilité – 3AIM CFA",moyens:"Nos moyens et notre équipe – 3AIM CFA",contact:"Devis et contact – 3AIM CFA"};
   const secs=[...document.querySelectorAll("[data-page]")];
   function route(){
     const id=decodeURIComponent(location.hash.slice(1));
@@ -1193,7 +1213,7 @@ section[data-page]{scroll-margin-top:84px}
 <script>
 /* Fil d'Ariane et flèches de navigation (version 2.1) */
 (function(){
-  const NOM={formations:"Formations",calendrier:"Calendrier",apprentissage:"Apprentissage",qualite:"Résultats et qualité",anterieurs:"Résultats antérieurs",certifications:"Résultats des certifications",reclamations:"Réclamations",documents:"Documents à télécharger",handicap:"Handicap et mobilité",moyens:"Moyens et équipe",contact:"Contact"};
+  const NOM={formations:"Formations",calendrier:"Calendrier",apprentissage:"Financement",qualite:"Résultats et qualité",anterieurs:"Résultats antérieurs",certifications:"Résultats des certifications",reclamations:"Réclamations",documents:"Documents à télécharger",handicap:"Handicap et mobilité",moyens:"Moyens et équipe",contact:"Contact"};
   const ANC={formations:"formations",calendrier:"calendrier",apprentissage:"apprentissage",qualite:"qualite",anterieurs:"resultats-anterieurs",certifications:"resultats-certifications",reclamations:"reclamations",documents:"documents",handicap:"accessibilite",moyens:"moyens",contact:"nous-contacter"};
   const SOUS=["anterieurs","certifications","reclamations","documents","handicap","moyens"];
   const fil=document.getElementById("fil"),ch=document.getElementById("fil-ch");
